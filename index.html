@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel Panic Systems</title>
+<style>
+  :root{--ink:#0b132b;--muted:#5b6785;--line:#e3e8f4;--bg:#f6f8fc;--card:#fff;--accent:#ff4d6d;--ice:#4cc9f0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+  .hero{padding:60px 0 40px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(32px,6vw,56px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 16px}
+  .lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 26px}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;margin-right:10px}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+  section{padding:46px 0}
+  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  ul.services{margin:0;padding-left:22px}
+  ul.services li{margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  pre{background:var(--ink);color:#cfe8ff;border-radius:14px;padding:20px;overflow:auto;font-size:13px;line-height:1.55}
+  pre .r{color:#ff8fa3}
+  blockquote{margin:0;padding:22px 26px;border-left:4px solid var(--ice);background:var(--card);border-radius:0 14px 14px 0;font-size:18px}
+  blockquote cite{display:block;margin-top:8px;font-size:14px;color:var(--muted);font-style:normal}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+  th{background:#eef2fb}
+  code{font:13px ui-monospace,Consolas,monospace;background:#eef2fb;padding:2px 6px;border-radius:6px}
+  ol.steps{padding-left:22px;margin:0}
+  ol.steps li{margin:0 0 16px}
+  footer{padding:60px 0 80px;text-align:center}
+  footer h2{margin-bottom:10px}
+  footer p{color:var(--muted);margin:0 0 22px}
+  .restart{background:var(--accent);font-size:17px;padding:14px 24px}
+  form{display:grid;gap:26px;max-width:460px}
+  label{display:grid;gap:6px;font-size:14px;font-weight:600}
+  input,select{font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid #c3cce0;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  hr{border:0;border-top:1px solid var(--line);margin:0}
+  @media (max-width:760px){.two,.grid{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">Kernel<span>Panic</span> Systems</div>
+    <div class="links"><span>Services</span><span>Incidents</span><span>Tarifs</span><span>Contact</span></div>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">Infogérance &amp; reprise après incident</span>
+    <h1>Votre serveur a planté.<br>Pas votre journée.</h1>
+    <p class="lead">Kernel Panic Systems remet vos machines debout, analyse la cause du crash et empêche qu'il ne revienne. Et quand tout va bien, notre pingouin de garde veille.</p>
+    <button class="btn" type="button">Lancer un diagnostic</button>
+    <a class="btn ghost" href="#incidents">Voir le journal</a>
+  </header>
+
+  <hr>
+
+  <section class="two">
+    <div>
+      <h2>Ce que nous réparons</h2>
+      <p style="color:var(--muted)">Une liste ? Pour le pingouin, c'est une échelle. Chaque puce est un barreau.</p>
+    </div>
+    <ul class="services">
+      <li>Noyaux Linux qui paniquent au démarrage</li>
+      <li>Fuites mémoire et processus zombies</li>
+      <li>Disques pleins à 3 h du matin</li>
+      <li>Certificats TLS expirés « par surprise »</li>
+      <li>Mises à jour qui cassent tout</li>
+      <li>Sauvegardes qui n'ont jamais été testées</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Trois façons de dormir tranquille</h2>
+    <div class="grid">
+      <div class="card"><h3>Surveillance 24/7</h3><p>Des <span>sondes</span> sur chaque service, des alertes qui réveillent la bonne personne.</p></div>
+      <div class="card"><h3>Analyse post-mortem</h3><p>On remonte jusqu'à la <span>vraie cause</span>, sans chercher de coupable.</p></div>
+      <div class="card"><h3>Plans de reprise</h3><p>Des procédures écrites, répétées, et un bouton « Redémarrer » qui marche.</p></div>
+    </div>
+  </section>
+
+  <section id="incidents">
+    <h2>Journal du dernier incident</h2>
+<pre>[    0.000000] Linux version 6.8.0-kps (build@kernelpanic)
+[    2.418532] EXT4-fs (sda1): mounted filesystem
+[   14.902211] <span class="r">BUG: unable to handle page fault for address: 0xdeadbeef</span>
+[   14.902260] <span class="r">Kernel panic - not syncing: Fatal exception</span>
+[   14.902301] ---[ end Kernel panic ]---  pingouin éjecté vers la page web…</pre>
+  </section>
+
+  <section class="two">
+    <blockquote>« Ils ont relancé notre cluster avant même que le café soit prêt. »<cite>— Équipe infra d'une start-up qui préfère rester anonyme</cite></blockquote>
+    <div>
+      <h2>Notre méthode</h2>
+      <ol class="steps">
+        <li>On stabilise : le service repart.</li>
+        <li>On comprend : journaux, traces, métriques.</li>
+        <li>On corrige la cause racine.</li>
+        <li>On documente et on automatise.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Signaler une panne</h2>
+      <p>Décrivez le problème, même <span>à 3 h du matin</span>. Pour le pingouin, chaque champ est un trampoline.</p>
+    </div>
+    <form onsubmit="return false">
+      <label>Nom du serveur <input type="text" autocomplete="off" placeholder="srv-prod-01"></label>
+      <label>Gravité <select><option>Il tousse</option><option>Il fume</option><option>Kernel panic</option></select></label>
+    </form>
+  </section>
+
+  <section>
+    <h2>Mettre le pingouin dans votre projet</h2>
+    <p>Une seule ligne avant <code>&lt;/body&gt;</code> : <code>&lt;script src="penguin.js"&gt;&lt;/script&gt;</code>. Le jeu lit votre page telle qu'elle est.</p>
+    <table>
+      <tr><th>Élément de la page</th><th>Rôle dans le jeu</th><th>Forcer avec</th></tr>
+      <tr><td>Titres, images, tableaux, <code>&lt;pre&gt;</code></td><td>Plateforme</td><td><code>data-penguin="platform"</code></td></tr>
+      <tr><td><code>&lt;p&gt;</code></td><td>Glace fine, elle casse</td><td><code>data-penguin="ice"</code></td></tr>
+      <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td><td>Échelle</td><td><code>data-penguin="ladder"</code></td></tr>
+      <tr><td><code>&lt;button&gt;</code></td><td>Mur</td><td><code>data-penguin="wall"</code></td></tr>
+      <tr><td>Champs de <code>&lt;form&gt;</code></td><td>Trampoline</td><td><code>data-penguin="spring"</code></td></tr>
+      <tr><td><code>&lt;span&gt;</code></td><td>Boules de neige</td><td><code>data-penguin="ammo"</code></td></tr>
+      <tr><td><code>&lt;div&gt;</code> encadré</td><td>Nid de bugs</td><td><code>data-penguin="den"</code></td></tr>
+      <tr><td>Bouton final</td><td>Objectif</td><td><code>data-penguin="goal"</code></td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <h2>Prêt à relancer ?</h2>
+    <p>Un seul bouton suffit, à condition d'avoir tous les correctifs.</p>
+    <button class="btn restart" type="button" data-penguin="goal">⟳ Redémarrer le système</button>
+  </footer>
+</div>
+
+<script src="penguin.js"></script>
+</body>
+</html>
